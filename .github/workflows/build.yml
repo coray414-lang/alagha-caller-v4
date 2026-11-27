@@ -1,4 +1,4 @@
-name: Build AlAgha Caller ID v1.4
+name: Build AlAgha Caller ID v1.5
 
 on:
   workflow_dispatch:
@@ -12,10 +12,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Unpack source zip
+      - name: Unpack v1.5 source zip
         run: |
+          rm -rf android-caller-id
           mkdir -p android-caller-id
-          unzip -o alagha-v1.4-src.zip -d android-caller-id
+          unzip -o alagha-v1.5-src.zip -d android-caller-id
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -32,10 +33,10 @@ jobs:
         run: |
           cd android-caller-id
           gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/AlAgha-CallerID-v1.4.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/AlAgha-CallerID-v1.5.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AlAgha-CallerID-v1.4
-          path: android-caller-id/app/build/outputs/apk/debug/AlAgha-CallerID-v1.4.apk
+          name: AlAgha-CallerID-v1.5
+          path: android-caller-id/app/build/outputs/apk/debug/AlAgha-CallerID-v1.5.apk
